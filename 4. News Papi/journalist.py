@@ -44,6 +44,7 @@ def scrape_kenyans_news():
         url = 'https://www.kenyans.co.ke/news'
         logger.info(f"Navigating to {url}")
         driver.get(url)
+        driver.fullscreen_window()
         
         # Wait for page to load
         wait = WebDriverWait(driver, 10)
@@ -87,7 +88,7 @@ def scrape_kenyans_news():
                     
                     # Wait for article content to load
                     wait.until(EC.presence_of_element_located((By.ID, "block-kenyans-content")))
-                    time.sleep(2)  # Additional wait for content to fully render
+                    time.sleep(5)  # Additional wait for content to fully render
                     
                     # Try multiple XPath selectors for description
                     description_selectors = [
@@ -193,8 +194,7 @@ def save_to_csv(data):
         logger.error(f"Error saving to CSV: {e}")
 
 if __name__ == "__main__":
-    print("Starting Kenyans.co.ke News Scraper...")
-    print("Make sure you have Chrome and ChromeDriver installed!")
-    print("-" * 50)
+    print("Sending out the Journalist ...")
+    
     
     scrape_kenyans_news()

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Simulation: Convulsions Management Trainer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menu Screen -->
+    <div id="menuScreen" class="screen active">
+        <div class="menu-container">
+            <div class="decorative-elements">
+                <div class="circle" style="left: 16.67%"></div>
+                <div class="circle" style="left: 33.33%"></div>
+                <div class="circle" style="left: 50%"></div>
+                <div class="circle" style="left: 66.67%"></div>
+                <div class="circle" style="left: 83.33%"></div>
+            </div>
+            
+            <h1 class="title">Medical Simulation</h1>
+            <h2 class="subtitle">Convulsions Management Trainer</h2>
+            
+            <button id="startButton" class="btn btn-primary btn-large">Start Training</button>
+            <button id="reviewButton" class="btn btn-secondary btn-large" style="margin-top: 20px;">Review Mode</button>
+            
+            <div class="instructions-panel">
+                <ul class="instructions-list">
+                    <li>Review patient cases and make management decisions</li>
+                    <li>Select the most appropriate management option</li>
+                    <li>Learn from detailed feedback to improve your skills</li>
+                    <li id="caseCount">5 challenging cases available</li>
+                </ul>
+            </div>
+            
+            <p class="footer">Educational Medical Simulation Game | Production Ready</p>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="score-info">
+                <span>Score: <span id="totalScore">0</span></span>
+                <span>Case: <span id="currentCaseNum">1</span>/<span id="totalCases">5</span></span>
+                <span>Correct: <span id="correctAnswers">0</span>/<span id="totalQuestions">0</span></span>
+            </div>
+            <div class="seizure-clock-container">
+                <span class="clock-label">Seizure Duration:</span>
+                <span id="seizureClock" class="seizure-clock">00:00</span>
+            </div>
+        </header>
+
+        <div class="game-container">
+            <!-- Patient Chart -->
+            <div class="patient-chart">
+                <div class="chart-title-bar">
+                    <h3>Patient Chart</h3>
+                </div>
+                <div class="chart-content">
+                    <div class="section">
+                        <h4 class="section-title">Patient Information</h4>
+                        <div class="info-item">
+                            <strong>Name:</strong> <span id="patientName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Age:</strong> <span id="patientAge">-</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Gender:</strong> <span id="patientGender">-</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4 class="section-title">Chief Complaint</h4>
+                        <p id="chiefComplaint" class="complaint-text">-</p>
+                    </div>
+
+                    <div class="section">
+                        <h4 class="section-title">History</h4>
+                        <p id="patientHistory" class="history-text">-</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="vitals-header">Vital Signs</div>
+                        <div id="vitalSigns" class="vitals-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Visualization -->
+            <div class="patient-visualization">
+                <div class="patient-container">
+                    <canvas id="patientCanvas" width="250" height="320"></canvas>
+                    <div id="patientStatus" class="status-badge status-normal">
+                        Status: Stable
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question and Options -->
+            <div class="question-panel">
+                <div class="question-header">
+                    <span>Clinical Question</span>
+                    <span id="stepProgress" class="step-progress">Step 1 of 5</span>
+                </div>
+                <div class="question-content">
+                    <p id="questionText">-</p>
+                </div>
+            </div>
+            
+            <!-- Algorithm Panel -->
+            <div id="algorithmPanel" class="algorithm-panel">
+                <!-- Dynamic algorithm flowchart -->
+            </div>
+
+            <!-- Options -->
+            <div id="optionsContainer" class="options-container">
+                <!-- Dynamic options -->
+            </div>
+
+            <!-- Feedback Panel -->
+            <div id="feedbackPanel" class="feedback-panel hidden">
+                <div class="feedback-header">
+                    <span id="feedbackIcon" class="feedback-icon">✓</span>
+                    <span id="feedbackTitle" class="feedback-title">CORRECT</span>
+                </div>
+                <div class="feedback-content">
+                    <p id="feedbackText">-</p>
+                    <div class="impact-section">
+                        <strong>Impact:</strong>
+                        <p id="impactText">-</p>
+                    </div>
+                </div>
+                <button id="continueButton" class="btn btn-primary btn-continue">Continue to Next Step →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+        <div class="results-container">
+            <h1 class="title">Training Complete!</h1>
+            
+            <div class="results-panel">
+                <div class="results-title-bar">
+                    <h2>Performance Summary</h2>
+                </div>
+                
+                <div class="results-content">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Score:</span>
+                        <span class="stat-value" id="finalScore">0 / 50</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Cases Completed:</span>
+                        <span class="stat-value" id="casesCompleted">0 / 5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Correct Answers:</span>
+                        <span class="stat-value" id="finalCorrect">0 / 0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Accuracy:</span>
+                        <span class="stat-value" id="finalAccuracy">0%</span>
+                    </div>
+                </div>
+
+                <div id="performanceMessage" class="performance-message">
+                    <!-- Dynamic message -->
+                </div>
+            </div>
+
+            <div class="results-buttons">
+                <button id="menuButton" class="btn btn-secondary">Main Menu</button>
+                <button id="retryButton" class="btn btn-primary">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
